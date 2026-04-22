@@ -1,28 +1,41 @@
+﻿using System.Collections.ObjectModel;
 
-using System.Collections.ObjectModel;
 namespace SampleAppV2;
 
 public partial class SocialFeedPage : ContentPage
 {
-
-	public ObservableCollection<SocialFeed> SocialFeeds { get; set; }
-
+    public static SocialFeedPage Instance;
+    public ObservableCollection<SocialFeed> SocialFeeds { get; set; }
 
     public SocialFeedPage()
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
 
-
-		SocialFeeds = new ObservableCollection<SocialFeed> 
-		{ 
-		
-			new SocialFeed { Author = "Andrei", Caption = "Hello World", PublishedDateTime = "30 Minutes age", IsPublic = true},
-
-            new SocialFeed { Author = "Kurt", Caption = "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laboriosam qui rerum similique quam quod praesentium earum. Odio harum iure consequuntur repellendus aut?", PublishedDateTime = "30 Minutes age", IsPublic = true}
-        };
-
+        SocialFeeds = new ObservableCollection<SocialFeed>();
         BindingContext = this;
+
+        Instance = this;
     }
 
+    private async void OnCreatePostClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(CreatePostModal));
+    }
 
+    private async void OnPostTapped(object sender, TappedEventArgs e)
+{
+    if (e.Parameter is SocialFeed selectedPost)
+    {
+        // 🚫 BLOCK PRIVATE POSTS
+        if (!selectedPost.IsPublic)
+        {
+            await DisplayAlert("Private Post", "You cannot view this post.", "OK");
+            return;
+        }
+
+        PostDetailModal.SelectedPost = selectedPost;
+
+        await Shell.Current.GoToAsync(nameof(PostDetailModal));
+    }
+}
 }
