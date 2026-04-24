@@ -7,6 +7,8 @@ public partial class PostDetailModal : ContentPage
     // 🔥 STATIC HOLDER
     public static SocialFeed SelectedPost { get; set; }
 
+    private DatabaseService _db = new DatabaseService();
+
     public ObservableCollection<Comment> Comments { get; set; }
 
     public PostDetailModal()
@@ -14,42 +16,47 @@ public partial class PostDetailModal : ContentPage
         InitializeComponent();
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
 
+        await _db.Init();
+
         if (SelectedPost != null)
         {
-            Comments = new ObservableCollection<Comment>(SelectedPost.Comments);
+            var dbComments = await _db.GetCommentsAsync(SelectedPost.Id);
+
+            Comments = new ObservableCollection<Comment>(dbComments);
 
             BindingContext = new
             {
                 SelectedPost.Author,
                 SelectedPost.Caption,
-                SelectedPost.PublishedFormatted,
+                SelectedPost.PublishedDateTime,
+                SelectedPost.ImagePath, // 🔥 ADD THIS
                 Comments
             };
         }
     }
 
-  
 
-    private void OnSendClicked(object sender, EventArgs e)
+
+    private async void OnSendClicked(object sender, EventArgs e)
     {
         if (string.IsNullOrWhiteSpace(CommentEntry.Text))
             return;
 
         var newComment = new Comment
         {
+            PostId = SelectedPost.Id,
             Author = "You",
             Text = CommentEntry.Text,
             Date = DateTime.Now
         };
 
-        Comments.Add(newComment);
+        await _db.AddCommentAsync(newComment);
 
-        // 🔥 FIX HERE
-        SelectedPost.Comments.Add(newComment);
+        Comments.Add(newComment);
 
         CommentEntry.Text = string.Empty;
     }

@@ -1,5 +1,12 @@
-﻿public class Comment
+﻿using SQLite;
+
+public class Comment
 {
+    [PrimaryKey, AutoIncrement]
+    public int Id { get; set; }
+
+    public int PostId { get; set; }
+
     public string Author { get; set; }
     public string Text { get; set; }
     public DateTime Date { get; set; }
@@ -9,16 +16,14 @@
 
 public class SocialFeed
 {
+    [PrimaryKey, AutoIncrement]
+    public int Id { get; set; }   // 🔥 THIS MUST EXIST
+
     public string Author { get; set; }
     public string Caption { get; set; }
     public DateTime PublishedDateTime { get; set; }
     public bool IsPublic { get; set; }
-
-    // 🔥 NEW
     public string ImagePath { get; set; }
-
     public string VisibilityText => IsPublic ? "PUBLIC" : "PRIVATE";
-    public string PublishedFormatted => PublishedDateTime.ToString("MMM dd, yyyy hh:mm tt");
 
-    public List<Comment> Comments { get; set; } = new();
 }

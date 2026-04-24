@@ -29,24 +29,30 @@ public partial class CreatePostModal : ContentPage
     }
 }
 
-private async void OnPostClicked(object sender, EventArgs e)
-{
-    var newPost = new SocialFeed
+    private async void OnPostClicked(object sender, EventArgs e)
     {
-        Author = AuthorEntry.Text,
-        Caption = CaptionEditor.Text,
-        PublishedDateTime = DateTime.Now,
-        IsPublic = IsPublicSwitch.IsToggled,
-        ImagePath = selectedImagePath // 🔥 NEW
-    };
+        var db = new DatabaseService();
+        await db.Init();
 
-    SocialFeedPage.Instance?.SocialFeeds.Add(newPost);
+        var newPost = new SocialFeed
+        {
+            Author = AuthorEntry.Text,
+            Caption = CaptionEditor.Text,
+            PublishedDateTime = DateTime.Now,
+            IsPublic = IsPublicSwitch.IsToggled,
+            ImagePath = selectedImagePath
+        };
 
-    await Shell.Current.GoToAsync("..");
-}
+        await db.AddPostAsync(newPost);
 
-private async void OnCancelClicked(object sender, EventArgs e)
+        // refresh UI
+        SocialFeedPage.Instance?.SocialFeeds.Add(newPost);
+
+        await Shell.Current.GoToAsync("..");
+    }
+
+    private async void OnCancelClicked(object sender, EventArgs e)
     {
-        await Navigation.PopModalAsync();
+        await Shell.Current.GoToAsync("..");
     }
 }

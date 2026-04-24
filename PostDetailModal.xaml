@@ -2,54 +2,90 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="SampleAppV2.PostDetailModal"
-             BackgroundColor="#F9FAFB">
+             Title="Post"
+             BackgroundColor="#020617">
 
     <Grid RowDefinitions="Auto,*,Auto">
-
-        <!-- 🔥 HEADER -->
-        <Grid Padding="15" ColumnDefinitions="*,Auto">
-            <Label Text="Post"
-                   FontSize="22"
-                   FontAttributes="Bold"
-                   TextColor="#111827"/>
-        </Grid>
 
         <!-- 🔥 CONTENT -->
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="15" Spacing="18">
 
-                <!-- AUTHOR -->
-                <VerticalStackLayout Spacing="2">
-                    <Label Text="{Binding Author}"
-                           FontSize="16"
-                           FontAttributes="Bold"
-                           TextColor="#1F2937"/>
+                <!-- ✨ FUTURISTIC POST CARD (ALL-IN-ONE) -->
+                <Frame BackgroundColor="#0B1220"
+                       CornerRadius="20"
+                       BorderColor="#1E3A8A"
+                       Padding="0"
+                       HasShadow="False">
 
-                    <Label Text="{Binding PublishedFormatted}"
-                           FontSize="12"
-                           TextColor="#9CA3AF"/>
-                </VerticalStackLayout>
+                    <Grid>
+                        <!-- 🔵 GLOW -->
+                        <Frame BackgroundColor="#1E3A8A"
+                               Opacity="0.25"
+                               CornerRadius="22"
+                               Margin="-2"
+                               HasShadow="False"
+                               InputTransparent="True"/>
 
-                <!-- ✨ POST CARD -->
-                <Frame BackgroundColor="#FFFFFF"
-                       CornerRadius="25"
-                       Padding="15"
-                       HasShadow="True">
+                        <VerticalStackLayout Padding="15" Spacing="14">
 
-                    <VerticalStackLayout Spacing="12">
+                            <!-- AUTHOR -->
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="12">
 
-                        <Label Text="{Binding Caption}"
-                               TextColor="#374151"
-                               LineBreakMode="WordWrap"
-                               FontSize="14"/>
+                                <!-- Avatar -->
+                                <Frame WidthRequest="40"
+                                       HeightRequest="40"
+                                       CornerRadius="20"
+                                       BackgroundColor="#020617"
+                                       BorderColor="#3B82F6"
+                                       Padding="0">
 
-                        <Image Source="{Binding ImagePath}"
-                               HeightRequest="230"
-                               Aspect="AspectFill"
-                               IsVisible="{Binding ImagePath, Converter={StaticResource StringNotEmptyConverter}}"
-                               Margin="0,5,0,0"/>
+                                    <Label Text="{Binding Author}"
+                                           FontSize="11"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           TextColor="#93C5FD"/>
+                                </Frame>
 
-                    </VerticalStackLayout>
+                                <!-- Name + Date -->
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+
+                                    <Label Text="{Binding Author}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="#E0F2FE"/>
+
+                                    <Label Text="{Binding PublishedDateTime}"
+                                           FontSize="11"
+                                           TextColor="#64748B"/>
+                                </VerticalStackLayout>
+
+                                <!-- Status -->
+                                <Label Grid.Column="2"
+                                       Text="●"
+                                       FontSize="12"
+                                       TextColor="#22C55E"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+
+                            <!-- CONTENT -->
+                            <VerticalStackLayout Spacing="10">
+
+                                <Label Text="{Binding Caption}"
+                                       TextColor="#CBD5F5"
+                                       LineBreakMode="WordWrap"
+                                       FontSize="14"/>
+
+                                <Image Source="{Binding ImagePath}"
+                                       HeightRequest="230"
+                                       Aspect="AspectFill"
+                                       IsVisible="{Binding ImagePath, Converter={StaticResource StringNotEmptyConverter}}"
+                                       Margin="0,5,0,0"/>
+                            </VerticalStackLayout>
+
+                        </VerticalStackLayout>
+                    </Grid>
 
                 </Frame>
 
@@ -57,34 +93,46 @@
                 <Label Text="Comments"
                        FontAttributes="Bold"
                        FontSize="16"
-                       TextColor="#111827"/>
+                       TextColor="#E0F2FE"/>
 
                 <CollectionView ItemsSource="{Binding Comments}">
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
 
-                            <Frame BackgroundColor="#FFFFFF"
-                                   CornerRadius="18"
-                                   Padding="12"
+                            <!-- COMMENT CARD -->
+                            <Frame BackgroundColor="#0B1220"
+                                   CornerRadius="16"
+                                   BorderColor="#1E3A8A"
+                                   Padding="0"
                                    Margin="0,6"
-                                   HasShadow="True">
+                                   HasShadow="False">
 
-                                <VerticalStackLayout Spacing="5">
+                                <Grid>
+                                    <!-- Glow -->
+                                    <Frame BackgroundColor="#1E3A8A"
+                                           Opacity="0.2"
+                                           CornerRadius="18"
+                                           Margin="-2"
+                                           HasShadow="False"
+                                           InputTransparent="True"/>
 
-                                    <Label Text="{Binding Author}"
-                                           FontSize="13"
-                                           TextColor="#4B5563"
-                                           FontAttributes="Bold"/>
+                                    <VerticalStackLayout Padding="12" Spacing="5">
 
-                                    <Label Text="{Binding Text}"
-                                           TextColor="#111827"
-                                           FontSize="14"/>
+                                        <Label Text="{Binding Author}"
+                                               FontSize="13"
+                                               TextColor="#93C5FD"
+                                               FontAttributes="Bold"/>
 
-                                    <Label Text="{Binding DateFormatted}"
-                                           FontSize="11"
-                                           TextColor="#9CA3AF"/>
+                                        <Label Text="{Binding Text}"
+                                               TextColor="#E2E8F0"
+                                               FontSize="14"/>
 
-                                </VerticalStackLayout>
+                                        <Label Text="{Binding DateFormatted}"
+                                               FontSize="11"
+                                               TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+                                </Grid>
 
                             </Frame>
 
@@ -99,18 +147,19 @@
         <Grid Grid.Row="2"
               Padding="12"
               ColumnDefinitions="*,Auto"
-              BackgroundColor="#FFFFFF">
+              BackgroundColor="#020617">
 
             <Frame CornerRadius="25"
-                   BackgroundColor="#F3F4F6"
+                   BackgroundColor="#0B1220"
+                   BorderColor="#1E3A8A"
                    Padding="0"
                    HasShadow="False"
                    Margin="0,0,8,0">
 
                 <Entry x:Name="CommentEntry"
                        Placeholder="Write a comment..."
-                       TextColor="#111827"
-                       PlaceholderColor="#9CA3AF"
+                       TextColor="#E0F2FE"
+                       PlaceholderColor="#64748B"
                        BackgroundColor="Transparent"
                        Margin="15,0"
                        HeightRequest="45"/>
@@ -119,7 +168,7 @@
             <Button Text="Send"
                     Grid.Column="1"
                     Clicked="OnSendClicked"
-                    BackgroundColor="#6366F1"
+                    BackgroundColor="#3B82F6"
                     TextColor="White"
                     CornerRadius="20"
                     Padding="15,10"/>

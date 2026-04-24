@@ -3,23 +3,17 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="SampleAppV2.SocialFeedPage"
              Title="Social Feed"
-             BackgroundColor="#F9FAFB">
+             BackgroundColor="#020617">
 
     <Grid RowDefinitions="Auto,*">
 
         <!-- 🔥 TOP BAR -->
         <Grid Padding="15,10" ColumnDefinitions="*,Auto">
 
-            <Label Text="My Feed"
-                   FontSize="24"
-                   FontAttributes="Bold"
-                   TextColor="#111827"/>
-
-            <Button Text="+"
-                    WidthRequest="45"
+            <Button Text="Create Post"
                     HeightRequest="45"
                     CornerRadius="22"
-                    BackgroundColor="#6366F1"
+                    BackgroundColor="#3B82F6"
                     TextColor="White"
                     FontSize="22"
                     Clicked="OnCreatePostClicked"/>
@@ -36,88 +30,113 @@
                     <!-- ✨ POST CARD -->
                     <Frame Margin="6,10"
                            Padding="0"
-                           CornerRadius="25"
-                           BackgroundColor="#FFFFFF"
-                           HasShadow="True">
+                           CornerRadius="20"
+                           BackgroundColor="#0B1220"
+                           BorderColor="#1E3A8A"
+                           HasShadow="False">
 
-                        <!-- TAP -->
-                        <Frame.GestureRecognizers>
-                            <TapGestureRecognizer 
-                                Tapped="OnPostTapped"
-                                CommandParameter="{Binding .}" />
-                        </Frame.GestureRecognizers>
+                        <Grid>
 
-                        <VerticalStackLayout Padding="15" Spacing="14">
+                            <!-- TAP -->
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer 
+                                    Tapped="OnPostTapped"
+                                    CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
 
-                            <!-- HEADER -->
-                            <Grid ColumnDefinitions="Auto,*,Auto"
-                                  ColumnSpacing="12">
-
-                                <!-- Avatar -->
-                                <Frame WidthRequest="42"
-                                       HeightRequest="42"
-                                       CornerRadius="21"
-                                       BackgroundColor="#E5E7EB"
-                                       Padding="0">
-
-                                    <Label Text="{Binding Author}"
-                                           FontSize="11"
-                                           HorizontalOptions="Center"
-                                           VerticalOptions="Center"
-                                           TextColor="#374151"/>
-                                </Frame>
-
-                                <!-- Name + Date -->
-                                <VerticalStackLayout Grid.Column="1" Spacing="2">
-
-                                    <Label Text="{Binding Author}"
-                                           FontSize="15"
-                                           FontAttributes="Bold"
-                                           TextColor="#111827"/>
-
-                                    <Label Text="{Binding PublishedFormatted}"
-                                           FontSize="11"
-                                           TextColor="#9CA3AF"/>
-                                </VerticalStackLayout>
-
-                                <!-- Status -->
-                                <Label Grid.Column="2"
-                                       Text="●"
-                                       FontSize="12"
-                                       TextColor="#10B981"
-                                       VerticalOptions="Center"/>
-                            </Grid>
+                            <!-- GLOW -->
+                            <Frame BackgroundColor="#1E3A8A"
+                                   Opacity="0.25"
+                                   CornerRadius="22"
+                                   Margin="-2"
+                                   HasShadow="False"
+                                   InputTransparent="True"/>
 
                             <!-- CONTENT -->
-                            <VerticalStackLayout Spacing="10">
+                            <VerticalStackLayout Padding="15" Spacing="14">
 
-                                <Label Text="{Binding Caption}"
-                                       TextColor="#374151"
-                                       FontSize="14"
-                                       LineBreakMode="WordWrap"/>
+                                <!-- HEADER WITH DELETE -->
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                                      ColumnSpacing="12">
 
-                                <Image Source="{Binding ImagePath}"
-                                       HeightRequest="220"
-                                       Aspect="AspectFill"
-                                       IsVisible="{Binding ImagePath, Converter={StaticResource StringNotEmptyConverter}}"
-                                       Margin="0,5,0,0"/>
+                                    <!-- Avatar -->
+                                    <Frame WidthRequest="42"
+                                           HeightRequest="42"
+                                           CornerRadius="21"
+                                           BackgroundColor="#020617"
+                                           BorderColor="#3B82F6"
+                                           Padding="0">
+
+                                        <Label Text="{Binding Author}"
+                                               FontSize="11"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               TextColor="#93C5FD"/>
+                                    </Frame>
+
+                                    <!-- Name + Date -->
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+
+                                        <Label Text="{Binding Author}"
+                                               FontSize="15"
+                                               FontAttributes="Bold"
+                                               TextColor="#E0F2FE"/>
+
+                                        <Label Text="{Binding PublishedFormatted}"
+                                               FontSize="11"
+                                               TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+
+                                    <!-- Status -->
+                                    <Label Grid.Column="2"
+                                           Text="●"
+                                           FontSize="12"
+                                           TextColor="#22C55E"
+                                           VerticalOptions="Center"/>
+
+                                    <!-- 🗑 DELETE -->
+                                    <Button Grid.Column="3"
+                                            Text="🗑"
+                                            BackgroundColor="Transparent"
+                                            TextColor="#EF4444"
+                                            FontSize="16"
+                                            Clicked="OnDeletePostClicked"
+                                            CommandParameter="{Binding .}"
+                                            InputTransparent="False"/>
+                                </Grid>
+
+                                <!-- CONTENT -->
+                                <VerticalStackLayout Spacing="10">
+
+                                    <Label Text="{Binding Caption}"
+                                           TextColor="#CBD5F5"
+                                           FontSize="14"
+                                           LineBreakMode="WordWrap"/>
+
+                                    <Image Source="{Binding ImagePath}"
+                                           HeightRequest="220"
+                                           Aspect="AspectFill"
+                                           IsVisible="{Binding ImagePath, Converter={StaticResource StringNotEmptyConverter}}"
+                                           Margin="0,5,0,0"/>
+                                </VerticalStackLayout>
+
+                                <!-- FOOTER -->
+                                <Grid ColumnDefinitions="*,Auto"
+                                      Padding="0,5,0,0">
+
+                                    <Label Text="Comment"
+                                           FontSize="13"
+                                           TextColor="#3B82F6"/>
+
+                                    <Label Text="{Binding VisibilityText}"
+                                           Grid.Column="1"
+                                           FontSize="11"
+                                           TextColor="#64748B"/>
+                                </Grid>
+
                             </VerticalStackLayout>
 
-                            <!-- FOOTER -->
-                            <Grid ColumnDefinitions="*,Auto"
-                                  Padding="0,5,0,0">
-
-                                <Label Text="Comment"
-                                       FontSize="13"
-                                       TextColor="#6366F1"/>
-
-                                <Label Text="{Binding VisibilityText}"
-                                       Grid.Column="1"
-                                       FontSize="11"
-                                       TextColor="#9CA3AF"/>
-                            </Grid>
-
-                        </VerticalStackLayout>
+                        </Grid>
 
                     </Frame>
 
